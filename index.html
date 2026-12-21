@@ -40,7 +40,7 @@ h1{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em}h1 span{color:v
 .pc.zero{border-color:rgba(255,45,61,.6)}
 .ph{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;display:grid;place-items:center}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph .ini{font-size:34px;font-weight:600;letter-spacing:.02em;opacity:.9}
+.ph .ini{position:relative;z-index:1;font-size:24px;font-weight:600;line-height:1.2;text-align:center;padding:0 14px;opacity:.95}
 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 40%,rgba(0,0,0,.28))}
 .tag{position:absolute;top:10px;left:10px;z-index:1;font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(7,8,11,.7);backdrop-filter:blur(6px);color:#fff}
 .tag.r{left:auto;right:10px}
@@ -101,7 +101,7 @@ textarea{width:100%;background:var(--s2);border:1px solid var(--line);border-rad
  .stats{grid-template-columns:repeat(2,1fr)}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .foot{flex-direction:column;gap:2px}
- .pc{padding:8px;border-radius:20px}.ph{border-radius:14px}.ph .ini{font-size:26px}
+ .pc{padding:8px;border-radius:20px}.ph{border-radius:14px}.ph .ini{font-size:16px;padding:0 8px}
  .pn b{font-size:14px}.pn small{display:none}.q b{font-size:16px}.q{padding:7px 2px;border-radius:11px}
  .or{grid-template-columns:1fr 1fr;}.or .ins{grid-column:1/-1;grid-row:2}
  .hl{grid-template-columns:1.3fr 1fr 1fr 1fr;font-size:12px}
@@ -258,7 +258,7 @@ function renderStats(){
 function card(p){
   const c=colorOf(p),s=split(p,p.stock),o=lastOp(p.code);
   const ph=p.photo?'<img src="'+esc(p.photo)+'" alt="" loading="lazy" onerror="this.remove()">'
-    :'<span class="ini" style="color:'+c.fg+';'+(c.stripe?'background:rgba(0,0,0,.55);padding:4px 14px;border-radius:14px;':'')+'">'+esc(initials(p.nick))+'</span>';
+    :'<span class="ini" style="color:'+c.fg+';'+(c.stripe?'background:rgba(0,0,0,.6);padding:6px 16px;border-radius:14px;margin:0 10px;':'')+'">'+esc(p.nick)+'</span>';
   const tags=(p.adj?'<span class="tag adj">Adj '+(p.adj>0?"+":"")+nf(p.adj)+' pcs</span>':'')+(p.stock<=0?'<span class="tag z r">Out of stock</span>':'');
   return '<button class="pc'+(p.stock<=0?" zero":"")+'" data-c="'+esc(p.code)+'" type="button">'+
     '<div class="ph" style="background:'+c.bg+'">'+tags+ph+'</div>'+
