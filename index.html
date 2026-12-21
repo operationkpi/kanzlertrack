@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080b">
+<title>KanzlerTrack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07080b;--card:#111217;--s2:#181a20;--s3:#1f2129;--line:#262833;--fg:#f2f3f5;--mut:#8a8d98;
+--blue:#1f5eff;--blue2:#3d7bff;--red:#ff2d3d;--ok:#34c47c;--r:24px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Poppins,"Segoe UI",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{padding-top:env(safe-area-inset-top,0px)}
+button,input,textarea{font-family:inherit;color:var(--fg)}
+button{cursor:pointer}
+main{max-width:1180px;margin:0 auto;padding:0 16px calc(120px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 2px 14px}
+h1{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em}h1 span{color:var(--blue2)}
+.sub{font-size:12px;color:var(--mut);margin-top:2px}
+.ibtns{display:flex;gap:8px;background:var(--card);padding:6px;border-radius:18px}
+.ib{width:40px;height:40px;border:0;border-radius:13px;background:transparent;display:grid;place-items:center;color:var(--mut)}
+.ib:hover{background:var(--s3);color:var(--fg)}
+.ib svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib.spin svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.st{background:var(--card);border-radius:20px;padding:14px 16px}
+.st b{display:block;font-size:20px;font-weight:600}.st small{font-size:11px;color:var(--mut);letter-spacing:.03em}
+.st.warn b{color:var(--red)}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.seg{display:flex;background:var(--card);border-radius:18px;padding:5px;gap:4px}
+.seg button{border:0;background:transparent;color:var(--mut);padding:10px 18px;border-radius:13px;font-size:14px;font-weight:500}
+.seg button.on{background:var(--blue);color:#fff;box-shadow:0 6px 22px rgba(31,94,255,.45)}
+.search{flex:1;min-width:200px;position:relative}
+.search input{width:100%;background:var(--card);border:1px solid var(--card);border-radius:18px;padding:14px 44px 14px 18px;font-size:15px;outline:0}
+.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,94,255,.18)}
+.search svg{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--mut);fill:none;stroke-width:2}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pc{min-width:0;background:var(--card);border-radius:var(--r);padding:10px;border:1px solid transparent;transition:border-color .15s,transform .15s;cursor:pointer;text-align:left;width:100%}
+.pc:hover{border-color:rgba(61,123,255,.55);transform:translateY(-2px)}
+.pc.zero{border-color:rgba(255,45,61,.6)}
+.ph{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;display:grid;place-items:center}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .ini{font-size:34px;font-weight:600;letter-spacing:.02em;opacity:.9}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 40%,rgba(0,0,0,.28))}
+.tag{position:absolute;top:10px;left:10px;z-index:1;font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(7,8,11,.7);backdrop-filter:blur(6px);color:#fff}
+.tag.r{left:auto;right:10px}
+.tag.adj{background:rgba(31,94,255,.85)}
+.tag.z{background:rgba(255,45,61,.9)}
+.pn{display:flex;align-items:center;gap:8px;padding:12px 6px 2px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.08)}
+.pn b{font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pn small{margin-left:auto;font-size:11px;color:var(--mut)}
+.qty{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 0 4px}
+.q{background:var(--s2);border-radius:14px;padding:9px 4px;text-align:center}
+.q b{display:block;font-size:19px;font-weight:600;line-height:1.2}.q small{font-size:10px;color:var(--mut);letter-spacing:.08em}
+.foot{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--mut);padding:6px 6px 2px}
+.foot .neg{color:var(--red)}.foot .pos{color:var(--ok)}
+.card{background:var(--card);border-radius:var(--r);padding:18px}
+.ct{font-size:12px;color:var(--mut);letter-spacing:.05em;margin-bottom:10px}
+.ol{display:grid;gap:10px}
+.or{display:grid;grid-template-columns:minmax(150px,1.4fr) 2fr minmax(110px,1fr);align-items:center;gap:12px;background:var(--s2);border-radius:18px;padding:12px 14px;border:1px solid transparent}
+.or.filled{border-color:rgba(61,123,255,.6)}
+.or .nm{display:flex;align-items:center;gap:10px;min-width:0}.or .nm div{min-width:0}
+.or .nm b{display:block;font-size:14px;font-weight:500}.or .nm small{font-size:11px;color:var(--mut)}
+.ins{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ins label{font-size:10px;color:var(--mut);letter-spacing:.08em;text-align:center}
+.ins input,.fin{width:100%;background:var(--s3);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:16px;outline:0}
+.ins input:focus,.fin:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,94,255,.18)}
+.df{text-align:right;font-size:12px;color:var(--mut)}.df b{display:block;font-size:14px;font-weight:500;color:var(--fg)}
+.df.neg b{color:var(--red)}.df.pos b{color:var(--ok)}
+textarea{width:100%;background:var(--s2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px;outline:0;resize:vertical;min-height:52px}
+.btn{border:0;border-radius:16px;padding:14px 24px;font-size:15px;font-weight:500;background:var(--blue);color:#fff;box-shadow:0 8px 26px rgba(31,94,255,.45)}
+.btn:disabled{background:var(--s3);color:var(--mut);box-shadow:none;cursor:default}
+.btn.ghost{background:transparent;border:1px solid var(--blue);color:var(--blue2);box-shadow:none}
+.btn.red{background:var(--red);box-shadow:0 8px 26px rgba(255,45,61,.35)}
+.row-end{display:flex;justify-content:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap}
+.hs{margin-bottom:14px}
+.hh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.hh b{font-size:14px;font-weight:500}.hh small{font-size:12px;color:var(--mut)}
+.hl{display:grid;grid-template-columns:minmax(120px,1.2fr) 1fr 1fr 1fr;gap:8px;align-items:center;padding:10px 4px;border-top:1px solid var(--line);font-size:13px}
+.hl .nm{display:flex;align-items:center;gap:8px}.hl .n{color:var(--mut);font-size:11px;grid-column:1/-1;margin-top:-4px}
+.hl span small{display:block;font-size:10px;color:var(--mut);letter-spacing:.06em}
+.neg{color:var(--red)}.pos{color:var(--ok)}
+.empty{color:var(--mut);font-size:14px;padding:30px 10px;text-align:center}
+#msg{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);opacity:0;transition:.2s;background:var(--s3);border:1px solid var(--line);padding:12px 18px;border-radius:16px;font-size:14px;z-index:90;max-width:90vw;pointer-events:none}
+#msg.on{opacity:1;transform:translateX(-50%)}#msg.err{border-color:var(--red)}
+#login{max-width:420px;margin:40px auto;text-align:center}#login p{color:var(--mut);font-size:14px}#gbtn{display:flex;justify-content:center;margin:18px 0 8px}#lmsg{font-size:13px;color:var(--red);min-height:18px}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:60;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{width:100%;max-width:560px;max-height:92vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:28px 28px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:28px}}
+.sh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.sh-top h2{margin:0;font-size:20px;font-weight:600}.sh-top p{margin:2px 0 0;font-size:12px;color:var(--mut)}
+.x{width:38px;height:38px;border:0;border-radius:12px;background:var(--s3);color:var(--mut);font-size:20px;flex:none}
+.bd{display:grid;gap:8px;margin:12px 0}
+.bl{display:flex;justify-content:space-between;align-items:center;background:var(--s2);border-radius:14px;padding:12px 14px;font-size:14px}
+.bl small{display:block;font-size:11px;color:var(--mut)}.bl b{font-weight:500;text-align:right}
+.bl.fin2{border:1px solid rgba(61,123,255,.6)}
+.chipnote{font-size:12px;color:var(--mut);margin:4px 2px 0}
+@media(max-width:700px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .foot{flex-direction:column;gap:2px}
+ .pc{padding:8px;border-radius:20px}.ph{border-radius:14px}.ph .ini{font-size:26px}
+ .pn b{font-size:14px}.pn small{display:none}.q b{font-size:16px}.q{padding:7px 2px;border-radius:11px}
+ .or{grid-template-columns:1fr 1fr;}.or .ins{grid-column:1/-1;grid-row:2}
+ .hl{grid-template-columns:1.3fr 1fr 1fr 1fr;font-size:12px}
+ .seg{width:100%}.seg button{flex:1;padding:10px 8px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+ <div><h1>Kanzler<span>Track</span></h1><div class="sub" id="who">Kanzler Singles · stock overview</div></div>
+ <div class="ibtns">
+  <button class="ib" id="rf" type="button" title="Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+  <button class="ib" id="so" type="button" title="Sign out" aria-label="Sign out"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>
+ </div>
+</div>
+
+<section class="card" id="login" style="display:none">
+ <div class="ct">SIGN IN</div>
+ <p>Sign in with the Google account your admin added to the Users list.</p>
+ <div id="gbtn"></div><div id="lmsg"></div>
+</section>
+
+<div id="app">
+ <div class="stats">
+  <div class="st"><b id="sCtn">–</b><small>TOTAL CTN (FINAL)</small></div>
+  <div class="st"><b id="sPcs">–</b><small>TOTAL PCS (FINAL)</small></div>
+  <div class="st" id="sZw"><b id="sZero">–</b><small>OUT OF STOCK</small></div>
+  <div class="st"><b id="sOp">–</b><small>LAST OPNAME</small></div>
+ </div>
+ <div class="bar">
+  <div class="seg" id="tabs"><button type="button" data-v="S" class="on">Stock</button><button type="button" data-v="O">Opname</button><button type="button" data-v="H">History</button></div>
+  <div class="search" id="sw"><input id="q" placeholder="Search product" autocomplete="off"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
+ </div>
+ <div id="vS"><div class="grid" id="grid"></div></div>
+ <div id="vO" style="display:none">
+  <section class="card">
+   <div class="ct">STOCK OPNAME · PHYSICAL COUNT</div>
+   <p class="chipnote" style="margin:-4px 2px 14px">Fill the products you counted. This is a record only: it does not change StokPas. To correct stock, type an adjustment in the KanzlerTrack tab of the sheet.</p>
+   <div class="ol" id="ol"></div>
+   <div style="margin-top:14px"><textarea id="onote" placeholder="Note for this opname (optional)"></textarea></div>
+   <div class="row-end"><button class="btn ghost" id="oclr" type="button">Clear</button><button class="btn" id="osave" type="button" disabled>Save opname</button></div>
+  </section>
+ </div>
+ <div id="vH" style="display:none"><div id="hist"></div></div>
+</div>
+</main>
+
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div id="msg"></div>
+
+<script>
+// ---------- settings (see README.md) ----------
+// API_URL = the /exec URL of the KanzlerTrack Apps Script deployment.
+// CLIENT_ID = the Google sign-in client ID (the same one StokPas uses).
+const API_URL="PASTE_KANZLERTRACK_EXEC_URL";
+const CLIENT_ID="504185838603-hnatj6j8iaqldfai0uv8p1l3jgrs5v6l.apps.googleusercontent.com";
+
+// Colours for the "Warna" column of the KanzlerTrack tab. [background, text]
+const COLORS={white:["#f4f4f5","#16171c"],black:["#0b0b0d","#f4f4f5"],orange:["#ff8a1f","#1a0e02"],purple:["#8b5cf6","#fff"],
+ red:["#ef2b3a","#fff"],blue:["#2f6bff","#fff"],green:["#22c55e","#062012"],pink:["#ec4899","#fff"],yellow:["#facc15","#1d1802"],
+ grey:["#8e8e96","#111"],gray:["#8e8e96","#111"],brown:["#8b5a2b","#fff"]};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let D={products:[],opnames:[]},view="S",busy=false,loaded=false;
+
+// ---------- Google sign-in + server calls ----------
+let idTok="",tokExp=0,tokWait=[],gisInit=false;
+function jwtPart(t){try{const p=t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(decodeURIComponent(escape(atob(p))));}catch(e){return {};}}
+function tokOk(){return idTok&&tokExp*1000-Date.now()>90000;}
+function setTok(t){
+  idTok=t||"";tokExp=t?Number(jwtPart(t).exp)||0:0;
+  try{if(t)localStorage.setItem("stTok",t);else localStorage.removeItem("stTok");}catch(e){}
+  if(tokOk()){hideLogin();const w=tokWait;tokWait=[];w.forEach(f=>f(idTok));if(!w.length&&!loaded)load();}
+}
+function getToken(){if(tokOk())return Promise.resolve(idTok);return new Promise(res=>{tokWait.push(res);showLogin();});}
+function loadGis(){return new Promise((res,rej)=>{
+  if(window.google&&google.accounts&&google.accounts.id)return res();
+  const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;
+  s.onload=()=>res();s.onerror=()=>rej(new Error("Google sign-in could not load. Check the internet connection."));
+  document.head.appendChild(s);});}
+async function showLogin(m){
+  $("login").style.display="block";$("app").style.display="none";
+  if(m!==undefined)$("lmsg").textContent=m;
+  if(/^PASTE/.test(API_URL)){$("lmsg").textContent="KanzlerTrack is not set up yet: API_URL still needs to be filled in index.html (see README).";return;}
+  try{
+    await loadGis();
+    if(!gisInit){google.accounts.id.initialize({client_id:CLIENT_ID,callback:r=>setTok(r.credential),auto_select:true,cancel_on_tap_outside:false,use_fedcm_for_prompt:true});gisInit=true;}
+    $("gbtn").textContent="";
+    google.accounts.id.renderButton($("gbtn"),{theme:"filled_black",size:"large",shape:"pill",text:"signin_with",width:280});
+    google.accounts.id.prompt();
+  }catch(e){$("lmsg").textContent=e.message;}
+}
+function hideLogin(){$("login").style.display="none";$("app").style.display="block";}
+function signOut(){
+  const em=jwtPart(idTok).email;setTok("");loaded=false;
+  try{if(window.google&&google.accounts&&google.accounts.id){google.accounts.id.disableAutoSelect();if(em)google.accounts.id.revoke(em,()=>{});}}catch(e){}
+  showLogin("Signed out.");
+}
+async function call(fn){
+  const args=[].slice.call(arguments,1);
+  if(window.KZ_MOCK){await new Promise(r=>setTimeout(r,150));return window.KZ_MOCK[fn].apply(null,args);}
+  for(let a=0;a<2;a++){
+    const token=await getToken();let r;
+    try{r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args,token:token}),redirect:"follow"});}
+    catch(e){throw new Error("No connection to the server. Check the internet and try again.");}
+    if(!r.ok)throw new Error("Server error "+r.status+".");
+    let j;try{j=await r.json();}catch(e){throw new Error("The server reply was not readable.");}
+    if(j.ok)return j.result;
+    if(j.auth){setTok("");if(j.denied||a){showLogin(j.error);throw new Error(j.error);}showLogin(j.error);continue;}
+    throw new Error(j.error||"Server error.");
+  }
+}
+let mt;function say(t,err){const m=$("msg");m.textContent=t;m.className="on"+(err?" err":"");clearTimeout(mt);mt=setTimeout(()=>m.className="",err?6000:2600);}
+
+// ---------- helpers ----------
+const nf=n=>Number(n||0).toLocaleString("id-ID");
+function split(p,v){const neg=v<0;v=Math.abs(Math.round(v));const c=Math.floor(v/p.perCtn);v-=c*p.perCtn;const b=Math.floor(v/p.perBox);return {neg:neg,c:c,b:b,p:v-b*p.perBox};}
+function cbp(p,v){const s=split(p,v),t=[];if(s.c)t.push(s.c+" CTN");if(s.b)t.push(s.b+" BOX");if(s.p||!t.length)t.push(s.p+" PCS");return (s.neg?"−":"")+t.join(" ");}
+function sgn(p,v){return v>0?"+"+cbp(p,v):v<0?cbp(p,v):"0";}
+function colorOf(p){
+  const w=String(p.color||"").toLowerCase();
+  if(/stripe|strip|garis/.test(w)){
+    const cs=Object.keys(COLORS).filter(k=>w.indexOf(k)>=0);const a=COLORS[cs[0]||"white"][0],b=COLORS[cs[1]||"black"][0];
+    return {bg:"repeating-linear-gradient(135deg,"+a+" 0 16px,"+b+" 16px 32px)",dot:"linear-gradient(135deg,"+a+" 50%,"+b+" 50%)",fg:"#fff",stripe:true};
+  }
+  const k=Object.keys(COLORS).find(k=>w.indexOf(k)>=0);const c=COLORS[k]||["#2a2c35","#fff"];
+  return {bg:c[0],dot:c[0],fg:c[1]};
+}
+function initials(n){return String(n).split(/\s+/).filter(Boolean).map(w=>w[0]).join("").slice(0,3).toUpperCase();}
+function fmtDate(ts,withTime){if(!ts)return "";const d=new Date(ts);if(isNaN(d))return ts;
+  const o={day:"2-digit",month:"short",year:"numeric"};if(withTime){o.hour="2-digit";o.minute="2-digit";}return d.toLocaleString("id-ID",o);}
+function lastOp(code){return D.opnames.find(o=>o.code===code);}
+function prod(code){return D.products.find(p=>p.code===code);}
+
+// ---------- load ----------
+async function load(){
+  if(busy)return;busy=true;$("rf").classList.add("spin");
+  try{
+    D=await call("getKanzler");loaded=true;
+    if(D.email)$("who").textContent="Kanzler Singles · "+D.email;
+    render();
+  }catch(e){say(e.message,true);}
+  finally{busy=false;$("rf").classList.remove("spin");}
+}
+function render(){renderStats();renderGrid();renderOpForm();renderHist();}
+function renderStats(){
+  let ctn=0,pcs=0,zero=0;D.products.forEach(p=>{pcs+=p.stock;ctn+=p.stock/p.perCtn;if(p.stock<=0)zero++;});
+  $("sCtn").textContent=nf(Math.floor(ctn));$("sPcs").textContent=nf(pcs);$("sZero").textContent=zero;
+  $("sZw").className="st"+(zero?" warn":"");
+  const o=D.opnames[0];$("sOp").textContent=o?fmtDate(o.ts):"None yet";$("sOp").style.fontSize=o?"16px":"16px";
+}
+function card(p){
+  const c=colorOf(p),s=split(p,p.stock),o=lastOp(p.code);
+  const ph=p.photo?'<img src="'+esc(p.photo)+'" alt="" loading="lazy" onerror="this.remove()">'
+    :'<span class="ini" style="color:'+c.fg+';'+(c.stripe?'background:rgba(0,0,0,.55);padding:4px 14px;border-radius:14px;':'')+'">'+esc(initials(p.nick))+'</span>';
+  const tags=(p.adj?'<span class="tag adj">Adj '+(p.adj>0?"+":"")+nf(p.adj)+' pcs</span>':'')+(p.stock<=0?'<span class="tag z r">Out of stock</span>':'');
+  return '<button class="pc'+(p.stock<=0?" zero":"")+'" data-c="'+esc(p.code)+'" type="button">'+
+    '<div class="ph" style="background:'+c.bg+'">'+tags+ph+'</div>'+
+    '<div class="pn"><span class="dot" style="background:'+c.dot+'"></span><b>'+esc(p.nick)+'</b><small>'+esc(p.code)+'</small></div>'+
+    '<div class="qty"><div class="q"><b>'+(s.neg?"−":"")+s.c+'</b><small>CTN</small></div><div class="q"><b>'+s.b+'</b><small>BOX</small></div><div class="q"><b>'+s.p+'</b><small>PCS</small></div></div>'+
+    '<div class="foot"><span>'+nf(p.stock)+' pcs</span>'+(o?'<span class="'+(o.diff<0?"neg":o.diff>0?"pos":"")+'">Opname '+fmtDate(o.ts).replace(/ \d{4}$/,"")+': '+(o.diff>0?"+":"")+nf(o.diff)+'</span>':'<span>No opname</span>')+'</div>'+
+  '</button>';
+}
+function match(p){const q=$("q").value.trim().toLowerCase();return !q||(p.nick+" "+p.name+" "+p.code+" "+p.color).toLowerCase().indexOf(q)>=0;}
+function renderGrid(){
+  const list=D.products.filter(match);
+  $("grid").innerHTML=list.length?list.map(card).join(""):'<div class="empty" style="grid-column:1/-1">'+(D.products.length?"No product matches.":"No products in the KanzlerTrack tab.")+'</div>';
+}
+
+// ---------- detail sheet ----------
+function openDetail(code){
+  const p=prod(code);if(!p)return;const c=colorOf(p),hist=D.opnames.filter(o=>o.code===code).slice(0,8);
+  $("sheet").innerHTML=
+   '<div class="sh-top"><div style="display:flex;gap:12px;align-items:center"><span class="dot" style="width:18px;height:18px;background:'+c.dot+'"></span><div><h2>'+esc(p.nick)+'</h2><p>'+esc(p.code)+' · '+esc(p.name)+'</p></div></div><button class="x" type="button" data-close>×</button></div>'+
+   '<div class="bd">'+
+    '<div class="bl"><span>StokPas<small>From the Stock tab</small></span><b>'+cbp(p,p.base)+'<small>'+nf(p.base)+' pcs</small></b></div>'+
+    '<div class="bl"><span>Adjustment<small>'+(esc(p.adjNote)||"Typed in the KanzlerTrack tab")+'</small></span><b class="'+(p.adj<0?"neg":p.adj>0?"pos":"")+'">'+sgn(p,p.adj)+'<small>'+(p.adj>0?"+":"")+nf(p.adj)+' pcs</small></b></div>'+
+    '<div class="bl fin2"><span>Final stock<small>Shown on the grid</small></span><b>'+cbp(p,p.stock)+'<small>'+nf(p.stock)+' pcs</small></b></div>'+
+   '</div>'+
+   '<div class="ct" style="margin-top:16px">RECORD OPNAME</div>'+
+   '<div class="ins" id="dIns"><div><label>CTN</label><input type="number" inputmode="numeric" min="0" data-k="ctn"></div><div><label>BOX</label><input type="number" inputmode="numeric" min="0" data-k="box"></div><div><label>PCS</label><input type="number" inputmode="numeric" min="0" data-k="pcs"></div></div>'+
+   '<div class="bl" style="margin-top:8px"><span>Difference vs final stock</span><b id="dDiff">–</b></div>'+
+   '<div style="margin-top:8px"><textarea id="dNote" placeholder="Note (optional)"></textarea></div>'+
+   '<div class="row-end"><button class="btn" id="dSave" type="button" disabled>Save opname</button></div>'+
+   '<div class="ct" style="margin-top:18px">OPNAME HISTORY</div>'+
+   (hist.length?hist.map(o=>'<div class="bl" style="margin-bottom:6px"><span>'+fmtDate(o.ts,true)+'<small>'+esc(o.email)+(o.note?" · "+esc(o.note):"")+'</small></span><b>'+cbp(p,o.phys)+'<small class="'+(o.diff<0?"neg":o.diff>0?"pos":"")+'">'+(o.diff>0?"+":"")+nf(o.diff)+' pcs vs '+nf(o.sys)+'</small></b></div>').join(""):'<div class="chipnote">No opname recorded yet.</div>');
+  const ins=[].slice.call($("sheet").querySelectorAll("#dIns input"));
+  const upd=()=>{const v=readIns(ins);$("dSave").disabled=!v.any;
+    if(!v.any){$("dDiff").textContent="–";$("dDiff").className="";return;}
+    const phys=v.ctn*p.perCtn+v.box*p.perBox+v.pcs,d=phys-p.stock;
+    $("dDiff").innerHTML=esc(sgn(p,d))+'<small>'+(d>0?"+":"")+nf(d)+' pcs</small>';$("dDiff").className=d<0?"neg":d>0?"pos":"";};
+  ins.forEach(i=>i.addEventListener("input",upd));
+  $("dSave").onclick=async()=>{const v=readIns(ins);if(!v.any)return;
+    await saveOp([{code:p.code,ctn:v.ctn,box:v.box,pcs:v.pcs}],$("dNote").value,$("dSave"));};
+  $("ov").classList.add("on");
+}
+function closeSheet(){$("ov").classList.remove("on");}
+function readIns(ins){const o={any:false,ctn:0,box:0,pcs:0};ins.forEach(i=>{if(i.value!==""){o.any=true;o[i.dataset.k]=Math.max(0,Math.floor(Number(i.value)||0));}});return o;}
+
+// ---------- opname form ----------
+function renderOpForm(){
+  const keep={};[].slice.call(document.querySelectorAll("#ol .or")).forEach(r=>{keep[r.dataset.c]=[].slice.call(r.querySelectorAll("input")).map(i=>i.value);});
+  $("ol").innerHTML=D.products.map(p=>{const c=colorOf(p),k=keep[p.code]||["","",""];
+    return '<div class="or" data-c="'+esc(p.code)+'"><div class="nm"><span class="dot" style="background:'+c.dot+'"></span><div><b>'+esc(p.nick)+'</b><small>System '+esc(cbp(p,p.stock))+'</small></div></div>'+
+    '<div class="ins"><div><label>CTN</label><input type="number" inputmode="numeric" min="0" data-k="ctn" value="'+esc(k[0])+'"></div><div><label>BOX</label><input type="number" inputmode="numeric" min="0" data-k="box" value="'+esc(k[1])+'"></div><div><label>PCS</label><input type="number" inputmode="numeric" min="0" data-k="pcs" value="'+esc(k[2])+'"></div></div>'+
+    '<div class="df">Difference<b>–</b></div></div>';}).join("")||'<div class="empty">No products.</div>';
+  [].slice.call(document.querySelectorAll("#ol .or")).forEach(updRow);updOs();
+}
+function updRow(r){
+  const p=prod(r.dataset.c),v=readIns([].slice.call(r.querySelectorAll("input"))),df=r.querySelector(".df");
+  r.classList.toggle("filled",v.any);
+  if(!v.any){df.className="df";df.innerHTML="Difference<b>–</b>";return;}
+  const d=v.ctn*p.perCtn+v.box*p.perBox+v.pcs-p.stock;
+  df.className="df "+(d<0?"neg":d>0?"pos":"");df.innerHTML=(d>0?"+":"")+nf(d)+" pcs<b>"+esc(sgn(p,d))+"</b>";
+}
+function opLines(){const out=[];[].slice.call(document.querySelectorAll("#ol .or")).forEach(r=>{const v=readIns([].slice.call(r.querySelectorAll("input")));if(v.any)out.push({code:r.dataset.c,ctn:v.ctn,box:v.box,pcs:v.pcs});});return out;}
+function updOs(){const n=opLines().length;$("osave").disabled=!n;$("osave").textContent=n?"Save opname ("+n+")":"Save opname";}
+async function saveOp(lines,note,btn){
+  if(busy)return;busy=true;const t=btn.textContent;btn.disabled=true;btn.textContent="Saving…";
+  try{const r=await call("saveOpname",lines,note);say("Opname saved: "+r.saved+" product"+(r.saved>1?"s":"")+".");busy=false;
+    if(btn.id==="dSave")closeSheet();else{$("onote").value="";[].slice.call(document.querySelectorAll("#ol input")).forEach(i=>i.value="");}
+    await load();
+  }catch(e){say(e.message,true);btn.disabled=false;}
+  finally{busy=false;btn.textContent=t;if(btn.id==="osave")updOs();}
+}
+
+// ---------- history ----------
+function renderHist(){
+  const q=$("q").value.trim().toLowerCase(),groups=[],by={};
+  D.opnames.forEach(o=>{if(q&&(o.nick+" "+o.code+" "+o.note+" "+o.email).toLowerCase().indexOf(q)<0)return;
+    const k=o.session||o.ts;if(!by[k]){by[k]={ts:o.ts,email:o.email,rows:[]};groups.push(by[k]);}by[k].rows.push(o);});
+  if(!groups.length){$("hist").innerHTML='<div class="card empty">No opname recorded yet.</div>';return;}
+  $("hist").innerHTML=groups.slice(0,60).map(g=>{
+    const notes=[...new Set(g.rows.map(o=>o.note).filter(Boolean))];
+    return '<section class="card hs"><div class="hh"><b>'+fmtDate(g.ts,true)+'</b><small>'+esc(g.email)+' · '+g.rows.length+' product'+(g.rows.length>1?"s":"")+'</small></div>'+
+    (notes.length?'<div class="chipnote" style="margin:-2px 0 8px">'+esc(notes.join(" · "))+'</div>':'')+
+    g.rows.map(o=>{const p=prod(o.code)||{perCtn:120,perBox:12,color:""},c=colorOf(p);
+      return '<div class="hl"><span class="nm"><span class="dot" style="background:'+c.dot+'"></span>'+esc(o.nick)+'</span>'+
+      '<span><small>SYSTEM</small>'+esc(cbp(p,o.sys))+'</span><span><small>PHYSICAL</small>'+esc(cbp(p,o.phys))+'</span>'+
+      '<span class="'+(o.diff<0?"neg":o.diff>0?"pos":"")+'"><small>DIFF</small>'+(o.diff>0?"+":"")+nf(o.diff)+' pcs</span></div>';}).join("")+'</section>';
+  }).join("");
+}
+
+// ---------- events ----------
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.v;
+  [].slice.call($("tabs").children).forEach(x=>x.classList.toggle("on",x===b));
+  $("vS").style.display=view==="S"?"":"none";$("vO").style.display=view==="O"?"":"none";$("vH").style.display=view==="H"?"":"none";
+  $("sw").style.display=view==="O"?"none":"";};
+$("q").oninput=()=>{renderGrid();renderHist();};
+$("grid").onclick=e=>{const b=e.target.closest(".pc");if(b)openDetail(b.dataset.c);};
+$("ov").onclick=e=>{if(e.target===$("ov")||e.target.closest("[data-close]"))closeSheet();};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
+$("ol").addEventListener("input",e=>{const r=e.target.closest(".or");if(r){updRow(r);updOs();}});
+$("oclr").onclick=()=>{[].slice.call(document.querySelectorAll("#ol input")).forEach(i=>i.value="");$("onote").value="";renderOpForm();};
+$("osave").onclick=()=>{const l=opLines();if(l.length)saveOp(l,$("onote").value,$("osave"));};
+$("rf").onclick=()=>load();
+$("so").onclick=()=>signOut();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&loaded&&!$("ov").classList.contains("on"))load();});
+
+// ---------- start ----------
+(function(){
+  if(window.KZ_MOCK){hideLogin();load();return;}
+  let t="";try{t=localStorage.getItem("stTok")||"";}catch(e){}
+  if(t){setTok(t);if(tokOk())return;}
+  showLogin("");
+})();
+</script>
+</body></html>
